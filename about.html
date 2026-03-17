@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - MoviePick</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(180deg,#040b18,#071a33,#020817);
+    color:white;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* HEADER */
+.header{
+background: linear-gradient(90deg,#08142b,#020817);
+padding: 18px 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size: 38px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+user-select: none;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.logo:hover{
+transform: scale(1.03);
+}
+
+.logo span{
+color:#00cfff;
+text-shadow:0 0 10px rgba(0,207,255,0.35);
+}
+
+.nav-actions{
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.back-btn{
+background: linear-gradient(135deg,#0f1e36,#091427);
+border: 1px solid #1a3a5e;
+color: white;
+padding: 12px 20px;
+border-radius: 14px;
+cursor: pointer;
+font-size: 15px;
+font-weight: bold;
+transition: 0.3s;
+box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+background: linear-gradient(135deg,#00cfff,#0078ff);
+border-color:#00cfff;
+transform: translateY(-2px);
+box-shadow:0 0 14px rgba(0,207,255,0.35);
+}
+
+@media(max-width:768px){
+.header{
+flex-direction: column;
+align-items: flex-start;
+padding: 18px;
+}
+
+.logo{
+font-size: 30px;
+}
+
+.nav-actions{
+width: 100%;
+justify-content: flex-start;
+}
+
+.back-btn{
+width: 100%;
+}
+}
+
+/* HERO */
+.hero{
+max-width:1200px;
+margin:0 auto;
+padding:50px 24px 30px 24px;
+}
+
+.hero-card{
+background:linear-gradient(145deg,#071a33,#020817);
+border:1px solid rgba(255,255,255,0.06);
+border-radius:22px;
+padding:40px 30px;
+box-shadow:0 10px 24px rgba(0,0,0,0.35);
+}
+
+.badge{
+display:inline-block;
+padding:8px 14px;
+border-radius:999px;
+background:rgba(0,207,255,0.15);
+border:1px solid rgba(0,207,255,0.25);
+color:#7fdfff;
+font-size:13px;
+font-weight:bold;
+margin-bottom:18px;
+}
+
+.hero h1{
+font-size:46px;
+line-height:1.2;
+margin-bottom:16px;
+letter-spacing:0.3px;
+}
+
+.hero h1 span{
+color:#00cfff;
+}
+
+.hero p{
+color:#cfd9e6;
+font-size:17px;
+line-height:1.9;
+max-width:900px;
+}
+
+/* SECTION */
+.section{
+max-width:1200px;
+margin:0 auto;
+padding:20px 24px 0 24px;
+}
+
+.section-title{
+font-size:30px;
+margin-bottom:18px;
+color:white;
+}
+
+.section-subtitle{
+color:#b9c7da;
+font-size:15px;
+line-height:1.8;
+margin-bottom:24px;
+max-width:900px;
+}
+
+/* FEATURE GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.card{
+background:linear-gradient(145deg,#071a33,#020817);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:18px;
+padding:24px 20px;
+transition:0.3s;
+box-shadow:0 6px 14px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:rgba(0,207,255,0.35);
+box-shadow:0 0 18px rgba(0,207,255,0.2);
+}
+
+.card-icon{
+font-size:28px;
+margin-bottom:14px;
+}
+
+.card h3{
+font-size:19px;
+margin-bottom:10px;
+color:#00cfff;
+}
+
+.card p{
+color:#c8d4e3;
+font-size:14px;
+line-height:1.8;
+}
+
+/* TECH STACK */
+.stack-wrap{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:10px;
+}
+
+.stack{
+padding:10px 14px;
+border-radius:999px;
+background:#08142b;
+border:1px solid #16345c;
+color:#d6e3f5;
+font-size:14px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.stack:hover{
+border-color:#00cfff;
+color:white;
+box-shadow:0 0 10px rgba(0,207,255,0.25);
+}
+
+/* DEVELOPER CARD */
+.developer{
+max-width:1200px;
+margin:30px auto 0 auto;
+padding:0 24px;
+}
+
+.developer-card{
+background:linear-gradient(145deg,#071a33,#020817);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:22px;
+padding:32px 28px;
+box-shadow:0 10px 24px rgba(0,0,0,0.35);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.developer-left{
+flex:1;
+min-width:280px;
+}
+
+.developer-label{
+color:#7fdfff;
+font-size:13px;
+font-weight:bold;
+letter-spacing:1px;
+text-transform:uppercase;
+margin-bottom:10px;
+}
+
+.developer h2{
+font-size:34px;
+margin-bottom:10px;
+}
+
+.developer p{
+color:#c7d4e3;
+line-height:1.9;
+font-size:15px;
+max-width:700px;
+}
+
+.highlight{
+color:#ffffff;
+font-weight:bold;
+}
+
+.social-links{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+}
+
+.social-btn{
+min-width:170px;
+text-align:center;
+padding:14px 18px;
+border-radius:14px;
+font-weight:bold;
+font-size:15px;
+transition:0.3s;
+display:inline-block;
+border:1px solid transparent;
+}
+
+.linkedin{
+background:linear-gradient(135deg,#0A66C2,#084d94);
+color:white;
+}
+
+.linkedin:hover{
+transform:translateY(-3px);
+box-shadow:0 0 18px rgba(10,102,194,0.35);
+}
+
+.github{
+background:linear-gradient(135deg,#2d333b,#161b22);
+color:white;
+border-color:#30363d;
+}
+
+.github:hover{
+transform:translateY(-3px);
+box-shadow:0 0 18px rgba(255,255,255,0.1);
+}
+
+/* FOOTER */
+.footer{
+max-width:1200px;
+margin:35px auto 40px auto;
+padding:0 24px;
+}
+
+.footer-box{
+text-align:center;
+color:#8d9db3;
+font-size:14px;
+line-height:1.8;
+padding:22px 18px;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:768px){
+.hero{
+padding-top:30px;
+}
+
+.hero-card{
+padding:28px 20px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.section-title{
+font-size:26px;
+}
+
+.developer h2{
+font-size:28px;
+}
+
+.logo{
+font-size:28px;
+}
+
+.social-btn{
+width:100%;
+}
+}
+
+@media(max-width:600px){
+.grid{
+grid-template-columns:1fr;
+}
+
+.header{
+justify-content:center;
+}
+
+.nav-actions{
+justify-content:center;
+width:100%;
+}
+
+.hero h1{
+font-size:28px;
+}
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo" onclick="window.location.href='/'">
+         🎬 Movie<span>Pick</span></div>
+ 
+
+    <div class="nav-actions">
+        <button class="back-btn" onclick="window.location.href='/'">⬅ Back to Home</button>
+    </div>
+</div>
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-card">
+            <div class="badge">MOVIE RECOMMENDATION PLATFORM</div>
+            <h1>About <span>CineMatch</span></h1>
+            <p>
+                <strong>CineMatch</strong> is a modern movie recommendation web application designed to make discovering movies faster, easier, and more enjoyable.
+                It allows users to search movies, explore trending content, filter by genre, language, and year, save favorites, and get similar movie recommendations
+                through a clean and responsive interface.
+            </p>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2 class="section-title">✨ Core Features</h2>
+        <p class="section-subtitle">
+            CineMatch is built with a focus on usability, clean UI, and fast discovery. The platform helps users quickly find movies they may enjoy
+            based on search behavior and curated filtering options.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>Movie Search</h3>
+                <p>Search for movies instantly and view detailed information, poster, rating, and trailer in a clean interface.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h3>Trending Section</h3>
+                <p>Browse trending and popular movies with visually appealing cards and quick access to movie details.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Smart Recommendations</h3>
+                <p>Discover similar movies based on your selected title using recommendation logic integrated with the dataset.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <h3>Favorites System</h3>
+                <p>Save and revisit your favorite movies anytime through a dedicated favorites section for a better user experience.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="section" style="margin-top:28px;">
+        <h2 class="section-title">🛠️ Tech Stack</h2>
+        <p class="section-subtitle">
+            This project is developed using a practical full-stack approach focused on performance, readability, and clean UI rendering.
+        </p>
+
+        <div class="stack-wrap">
+            <div class="stack">Python</div>
+            <div class="stack">Flask</div>
+            <div class="stack">Pandas</div>
+            <div class="stack">NumPy</div>
+            <div class="stack">HTML5</div>
+            <div class="stack">CSS3</div>
+            <div class="stack">JavaScript</div>
+            <div class="stack">Jinja2</div>
+        </div>
+    </div>
+
+     
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-box">
+            Built with ❤️ using Python, Flask, Pandas, HTML, CSS, JavaScript, and Jinja2.
+        </div>
+    </div>
+
+</body>
+</html>
